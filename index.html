@@ -33,10 +33,18 @@ button{cursor:pointer}
 b,strong{font-weight:700}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#splash{position:fixed;inset:0;z-index:3000;background:#d8d1c3;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.splash-box{display:flex;flex-direction:column;align-items:center;gap:16px;animation:spl .6s cubic-bezier(.2,.8,.2,1) both}
+.splash-icon{width:22vw;max-width:96px;border-radius:22%}
+.splash-logo{margin:0;font:700 2.4rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;color:#2a2622}
+.splash-logo .reg{font-size:.42em;vertical-align:super;margin-left:2px}
+@keyframes spl{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="splash-box"><img class="splash-icon" src="icons/icon-512.png?v=2" alt=""><h1 class="splash-logo">JarTrack<span class="reg">®</span></h1></div></div>
 <style>
 .app{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .top{position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 26px) 16px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:var(--iw) solid color-mix(in srgb,var(--line) 25%,transparent)}
@@ -515,6 +523,7 @@ function start(d){state=d&&Array.isArray(d.counters)?d:null;
   const moTheme=new MutationObserver(()=>{readC();draw()});moTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 start({});
+setTimeout(()=>{const sp=$('splash');sp.classList.add('hide');setTimeout(()=>sp.remove(),450)},900);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(reg=>{const go=w=>w&&w.postMessage('skip');if(reg.waiting&&navigator.serviceWorker.controller)go(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)go(w)})})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
 }
