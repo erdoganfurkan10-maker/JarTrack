@@ -4,6 +4,8 @@
 Erdo ekosisteminin **Track serisinden** üçüncü uygulama ([SportTrack®](https://github.com/erdoganfurkan10-maker/SportTrack), [FoodTrack®](https://github.com/erdoganfurkan10-maker/FoodTrack)). [Erdo UI](https://github.com/erdoganfurkan10-maker/erdo-ui) kitiyle yapılan ilk uygulama.
 iPhone'da Safari → Paylaş → **Ana Ekrana Ekle** ile kurulur.
 
+<p><img src="docs/sabirli-birikim.png" width="480" alt="Sabırlı birikim posteri"></p>
+
 <p>
 <img src="docs/kavanozlar.png" width="240" alt="Kavanozlar">
 <img src="docs/kavanoz.png" width="240" alt="Kavanoz">
@@ -27,6 +29,10 @@ Tasarım dili Erdo UI'dan: Helvetica, buzlu üst başlık, yüzen hap menü, kay
 
 ## AI ile nasıl çalıştım
 Fikir ve kararlar benim: kavanoz ve raf metaforu, kapanma kuralları, iki kavanoz tipi, kavanozun çizim dili (kalın kontur, düz renk), etiketin sağ altta kavanozla kesilmesi, cam kenarının koyulaşması, taş boyunun sınıra göre ayarlanması, açılışın kavanoz seçimiyle başlaması, renk paleti. Claude her adımda seçenek çizdi (kavanoz stilleri, raf ve menü taslakları, renk paletleri), ben seçtim; ardından prototipi yazdı, telefon boyutunda ekran görüntüleriyle test etti ve bu repoya taşıdı. Beğenmediğim denemeler (gerçekçi cam, gradyanlı taşlar, hilal gölgeli taşlar) geri alındı.
+
+## Tasarım
+- Erdo UI 0.3 detay kuralları: OKLCH palet, yarı saydam ayırıcılar, yazı kalınlığına eşit ikon çizgisi, bulanıklaşarak değişen ikon, başlık üstü etiket, `100lvh` uygulama kabuğu.
+- Tema: [Taş ve kum](docs/tas-ve-kum-tema.md). Poster: [Sabırlı birikim](docs/sabirli-birikim.md).
 
 ## Teknolojiler
 Tek dosya HTML, CSS ve JavaScript. Kütüphane yok, derleme adımı yok.

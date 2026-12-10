@@ -21,16 +21,22 @@
    TYPE Helvetica Neue: 700 titles with tight tracking, 300 body (Erdo UI)
    LAYOUT Erdo UI shell: frosted top bar, two swipeable pages, floating pill menu */
 :root{color-scheme:light;--e-font:"Helvetica Neue",Helvetica,Arial,sans-serif;--t-h1:2rem;--t-h2:1.5rem;--t-label:.78rem;--ease:cubic-bezier(.2,.8,.2,1);--tap:44px;--ew:3px;--iw:2px;--r:4px;--r-card:18px;
---bg:#d8d1c3;--surf:#e9e4d9;--sunken:#cbc3b4;--ink:#2a2622;--mute:#5e564c;--line:#2a2622;--hair:rgba(42,38,34,.2);--acc:#2a2622;--accink:#f4f0e8;--warn:#8a2a1a;
---wood:#b98b5e;--wood2:#8f6a44;--wall:#d2cabb;--glass:rgba(255,255,255,.22);--hl:rgba(255,255,255,.82);--edge:rgba(40,56,46,.42);--gfill:rgba(198,219,218,.7);--gband:rgba(104,146,146,.3);--ol:#2a2622;--lid:#4a5d7a;--shadow:rgba(42,38,34,.16);--paper:#f1ece0;min-width:0}
+--bg:oklch(86.2% .021 85);--surf:oklch(92% .016 86);--sunken:oklch(82% .022 83);--ink:oklch(27.2% .009 67);--mute:oklch(45.8% .019 73);--line:oklch(27.2% .009 67);--hair:color-mix(in oklch,var(--line) 14%,transparent);--hair-strong:color-mix(in oklch,var(--line) 28%,transparent);--acc:oklch(27.2% .009 67);--accink:oklch(95.6% .011 85);--warn:oklch(43% .133 32);
+--wood:#b98b5e;--wood2:#8f6a44;--wall:oklch(84.1% .022 83);--glass:rgba(255,255,255,.22);--hl:rgba(255,255,255,.82);--edge:rgba(40,56,46,.42);--gfill:rgba(198,219,218,.7);--gband:rgba(104,146,146,.3);--ol:#2a2622;--lid:#4a5d7a;--shadow:rgba(42,38,34,.16);--paper:#f1ece0;min-width:0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-html{position:fixed;inset:0;width:100%}
+body{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh}
 body{background:var(--bg);color:var(--ink);font:300 1rem/1.45 var(--e-font);letter-spacing:-.015em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden;display:flex;justify-content:center;gap:40px}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation}
 input,select,textarea{font-size:16px}
 button{cursor:pointer}
 b,strong{font-weight:700}
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.tabs button .ico,.btn .ico,.lnk .ico,b .ico{stroke-width:2.8}
+.swap{display:inline-grid;vertical-align:-.18em}
+.swap>*{grid-area:1/1;transition:opacity .28s var(--ease),filter .28s var(--ease),transform .28s var(--ease);opacity:0;filter:blur(4px);transform:scale(.8)}
+.swap>.on{opacity:1;filter:none;transform:none}
+.eyebrow{margin:6px 0 2px;font-weight:700;font-size:var(--t-label);letter-spacing:.14em;text-transform:uppercase}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #splash{position:fixed;inset:0;z-index:3000;background:#d8d1c3;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease}
@@ -47,7 +53,7 @@ b,strong{font-weight:700}
 <div id="splash" aria-hidden="true"><div class="splash-box"><img class="splash-icon" src="icons/icon-512.png?v=2" alt=""><h1 class="splash-logo">JarTrack<span class="reg">®</span></h1></div></div>
 <style>
 .app{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.top{position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 26px) 16px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:var(--iw) solid color-mix(in srgb,var(--line) 25%,transparent)}
+.top{position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 26px) 16px 12px;background:color-mix(in oklch,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:var(--iw) solid var(--hair-strong)}
 .top h1{margin:0;font-weight:700;font-size:var(--t-h1);letter-spacing:-.05em;line-height:1}
 .reg{font-size:.42em;vertical-align:super;margin-left:2px}
 .sub{font-weight:700;font-size:.85rem}
@@ -67,22 +73,29 @@ b,strong{font-weight:700}
 #home{overflow-y:auto;align-content:start}
 .hw{padding:20px 16px 110px}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hgrid .card{flex:none;min-height:250px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hgrid{align-items:end;row-gap:26px}
+.hgrid .card{flex:none;min-height:0;background:none;box-shadow:none;border-radius:var(--r-card);padding:6px 4px 4px;align-items:center;justify-content:flex-end;text-align:center;gap:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hgrid .card svg{margin:0 0 10px;align-self:center}
+.hgrid .card b{font-size:1.25rem}
+.hgrid .card small{font-size:.9rem;line-height:1.3;min-height:2.6em}
+.hgrid .card.add b{min-height:calc(1.02em + 2.6*.9rem*1.3/1.25)}
+.hgrid.empty{grid-template-columns:1fr;padding-top:12vh}
 .hgrid .card.pressing{transform:scale(.93);transition:transform .45s var(--ease)}
-.hgrid .card.add{min-height:250px}
+.hgrid .card.add{background:none;color:var(--mute);font-size:1.25rem}
+.hgrid .card.add b{color:var(--mute)}
 .stage{position:relative;min-height:300px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .meta{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 .nm{pointer-events:auto;border:0;background:none;padding:0;margin:0;text-align:left;display:flex;align-items:center;gap:6px;min-height:var(--tap);font-weight:700;font-size:var(--t-h2);letter-spacing:-.04em;line-height:1.1}
 .nm span{text-decoration:underline;text-decoration-thickness:var(--iw);text-underline-offset:.14em}
-.nm svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nm svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .meta p{margin:0;color:var(--mute);font-size:.9rem}
 .count{text-align:right;font-weight:700;font-size:2.6rem;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:4px}
 .count span{font-size:.4em;letter-spacing:-.02em;margin-left:2px;color:var(--mute)}
 .count em{display:block;font-style:normal;font-weight:700;font-size:.85rem;letter-spacing:-.01em;line-height:1;margin-top:8px;color:var(--mute)}
 #mRule{display:none}
-.tabs{position:absolute;z-index:30;left:max(14px,env(safe-area-inset-left));bottom:max(calc(env(safe-area-inset-bottom) - 12px),10px);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;background:color-mix(in srgb,var(--surf) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:var(--ew) solid var(--line);box-shadow:0 6px 18px var(--shadow)}
-.tabs button{position:relative;z-index:1;border:0;background:none;border-radius:999px;height:var(--tap);padding:0 16px;font-weight:700;font-size:.95rem;letter-spacing:-.02em;color:var(--mute);transition:color .2s}
+.tabs{position:absolute;z-index:30;left:max(14px,env(safe-area-inset-left));bottom:max(calc(env(safe-area-inset-bottom) - 12px),10px);display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;background:color-mix(in oklch,var(--surf) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:var(--ew) solid var(--line);box-shadow:0 6px 18px var(--shadow)}
+.tabs button{position:relative;z-index:1;border:0;background:none;border-radius:999px;height:var(--tap);padding:0 16px;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.95rem;letter-spacing:-.02em;color:var(--mute);transition:color .2s}
 .tabs button[aria-current=page]{color:var(--accink)}
 .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--acc);pointer-events:none;transition:left .3s var(--ease),width .3s var(--ease)}
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 19% 14px;margin:0 -16px}
@@ -96,7 +109,7 @@ b,strong{font-weight:700}
 .card.add{justify-content:space-between;font-weight:700;font-size:1.5rem;letter-spacing:-.04em;background:var(--sunken)}
 .card.add span{font-size:3rem;line-height:1;font-weight:300}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lnk{display:block;margin:6px auto 0;border:0;background:none;color:var(--mute);font-weight:700;font-size:.9rem;min-height:40px;padding:8px;text-decoration:underline}
+.lnk{display:flex;align-items:center;gap:6px;margin:10px auto 0;border:0;background:none;color:var(--mute);font-weight:700;font-size:.9rem;min-height:var(--tap);padding:8px 12px}
 </style>
 <div class="app">
   <header class="top">
@@ -132,7 +145,7 @@ b,strong{font-weight:700}
       <div class="meta"><div class="ttl"><button class="bk" id="back" aria-label="Kavanozlara dön"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nm" id="mName" aria-haspopup="dialog"><span id="mNameT"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><p id="mRule"></p></div><div class="count" id="mCount"></div></div>
     </div>
   </main>
-  <nav class="tabs" id="tabs" aria-label="Sayfalar"><span class="ind" id="ind" aria-hidden="true"></span><button data-p="0" aria-current="page">Kavanozlar</button><button data-p="1">Raf</button></nav>
+  <nav class="tabs" id="tabs" aria-label="Sayfalar"><span class="ind" id="ind" aria-hidden="true"></span><button data-p="0" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><path d="M7.5 3.5h9M8 3.5V6c0 .8-3 1.6-3 4v9.5c0 .6.4 1 1 1h12c.6 0 1-.4 1-1V10c0-2.4-3-3.2-3-4V3.5"/></svg>Kavanozlar</button><button data-p="1"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5h18M3 20.5h18M5.5 10.5v-5h4v5M12 10.5V4h4.5v6.5M7 20.5v-5.5h4v5.5M14 20.5v-6.5h4.5v6.5"/></svg>Raf</button></nav>
 </div>
 
 <style>
@@ -189,6 +202,7 @@ textarea.in{min-height:96px;resize:vertical;font-weight:300}
 .toast{position:fixed;max-width:calc(100vw - 32px);left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:min(448px,calc(100vw - 32px));transform:translate(-50%,16px);display:flex;align-items:center;gap:14px;background:var(--surf);color:var(--ink);border:var(--ew) solid var(--line);border-radius:var(--r-card);box-shadow:0 10px 30px var(--shadow);padding:14px 18px;font-weight:300;font-size:1.15rem;letter-spacing:-.03em;line-height:1.2;z-index:60;opacity:0;transition:opacity .35s var(--ease),transform .45s var(--ease);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast b{font-weight:700}
+.tact{margin-left:auto;border:0;background:none;font-weight:700;font-size:1rem;text-decoration:underline;text-underline-offset:.2em;min-height:var(--tap);padding:0 4px}
 .toast svg{flex:none;display:block}
 .more{margin-top:18px;border-top:var(--iw) solid var(--hair);padding-top:6px}
 .more summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;font-weight:700;font-size:.9rem;color:var(--mute);text-decoration:underline;list-style:none}
@@ -391,12 +405,13 @@ function renderShelf(){const all=state.shelf,wall=$('wall');
   if(!all.length){wall.innerHTML='<div class="empty">Raf henüz boş. Bir kavanoz dolunca ya da süresi bitince buraya kalkar.</div>';return}
   const groups=[];for(const j of all){let g=groups.find(x=>x.n===j.name);if(!g)groups.push(g={n:j.name,j:[]});g.j.push(j)}
   const K=.6,cw=Math.max(120,wall.clientWidth-40);
-  const sum=`<p class="sum">${all.length} kavanoz · ${all.reduce((a,j)=>a+j.stones.length,0)} taş</p>`;
+  const sum=`<p class="sum">Rafta ${all.length} kavanoz, ${all.reduce((a,j)=>a+j.stones.length,0)} taş</p>`;
   wall.innerHTML=sum+groups.map(g=>{const list=g.j.slice().sort((a,b)=>a.end-b.end),rows=[[]];let acc=0;
     for(const j of list){const wd=Math.round((SIZES[j.size].w+28)*K);if(acc+wd>cw&&rows.at(-1).length){rows.push([]);acc=0}rows.at(-1).push([j,wd]);acc+=wd+6}
     return `<section class="grp"><h2 class="gh">${esc(g.n)}</h2><p class="gs">${g.j.reduce((a,j)=>a+j.stones.length,0)} taş</p>`+rows.map(r=>`<div class="row"><div class="rj">${r.map(([j,wd])=>`<button data-j="${esc(j.id)}" style="width:${wd}px" aria-label="${esc(j.name)}, ${fmtD(j.end)}, ${j.stones.length} taş">${jarSVG(j,j.stones,K,true)}</button>`).join('')}</div><div class="plank"></div></div>`).join('')+'</section>'}).join('')}
-function renderHome(){$('hgrid').innerHTML=state.counters.map((c,i)=>{const r=c.rule,left=r.type==='time'?Math.max(0,Math.ceil((endOf(c)-Date.now())/DAY)):0;
-  return `<button class="card" data-i="${i}">${jarSVG(c,c.jar.stones,.5,false)}<b>${esc(c.name)}</b><small>${r.type==='free'?c.jar.stones.length:c.jar.stones.length+'/'+limit(c)}${r.type==='time'?' · '+(left?left+' gün':'bugün'):''}</small></button>`}).join('')+'<button class="card add" id="h-new"><span>+</span>Yeni kavanoz</button>'}
+function renderHome(){$('hgrid').classList.toggle('empty',!state.counters.length);$('hgrid').innerHTML=state.counters.map((c,i)=>{const r=c.rule,left=r.type==='time'?Math.max(0,Math.ceil((endOf(c)-Date.now())/DAY)):0;
+  return `<button class="card" data-i="${i}">${jarSVG(c,c.jar.stones,.5,false)}<b>${esc(c.name)}</b><small>${r.type==='free'?c.jar.stones.length+' taş':c.jar.stones.length+'/'+limit(c)}${r.type==='time'?'<br>'+(left?left+' gün kaldı':'bugün kapanıyor'):''}</small></button>`}).join('')+`<button class="card add" id="h-new">${ghostJar()}<b>${state.counters.length?'Yeni kavanoz':'İlk kavanozunu ekle'}</b></button>`}
+function ghostJar(){const G=geom('N'),{w,h}=G,k=.5,O=pts(w+14,h+12,G.t).map(([x,y])=>[x,y+12]),d=P2(O),L2=LID(G);return `<svg width="${((w+28)*k).toFixed(0)}" height="${((h+44)*k).toFixed(0)}" viewBox="${(-w/2-14).toFixed(0)} ${(-h-30).toFixed(0)} ${(w+28).toFixed(0)} ${(h+44).toFixed(0)}" aria-hidden="true"><path d="${d}Z" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="12 10" stroke-linejoin="round"/><rect x="${L2.x.toFixed(1)}" y="${(-h-L2.h).toFixed(1)}" width="${L2.w.toFixed(1)}" height="${L2.h.toFixed(1)}" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="12 10"/><path d="M0 ${(-h*.62).toFixed(0)}V${(-h*.3).toFixed(0)}M${(-h*.16).toFixed(0)} ${(-h*.46).toFixed(0)}H${(h*.16).toFixed(0)}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`}
 function renderAll(){renderMeta();renderShelf();renderHome()}
 const bench=$('bench');
 function openBench(i){pager.style.overflowX='hidden';state.sel=i;bench.classList.remove('anim');bench.style.transform='translateX(100%)';bench.hidden=false;fit();loadLive();renderMeta();
@@ -411,7 +426,7 @@ pager.addEventListener('scroll',()=>{const sl=pager.scrollLeft,dx=clamp(sl-lastS
   const t=curPage()?'shelf':'bench';if(t!==state.tab){state.tab=t;save()}navUI()},{passive:true});
 function sndUI(){}
 function topSub(){const d=new Date();$('topSub').textContent=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];setTimeout(topSub,60000)}
-let tt;function toast(m,html,ms){const t=$('toast');if(html)t.innerHTML=html;else t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||2200)}
+let tt;function toast(m,html,ms,act){const t=$('toast');if(html)t.innerHTML=html;else t.textContent=m;t.style.pointerEvents='';if(act){const b=document.createElement('button');b.className='tact';b.textContent=act.label;b.onclick=act.fn;t.appendChild(b);t.style.pointerEvents='auto'}t.classList.add('on');clearTimeout(tt);if(ms!==0)tt=setTimeout(()=>t.classList.remove('on'),ms||2200)}
 function sealNote(j){if(!j)return;toast('',`${jarSVG(j,j.stones,.2,true)}<span><b>${esc(j.name)}</b> kavanozu rafa kaldırıldı.</span>`,3800)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 
@@ -431,16 +446,16 @@ function dropSheet(){const sh=$('sheet');sh.style.transition='transform .28s var
   sh.addEventListener('mousedown',e=>{if(!e.target.closest('.grab'))return;start(e.clientY,true);const mm=ev=>move(ev.clientY),mu=()=>{end();removeEventListener('mousemove',mm);removeEventListener('mouseup',mu)};addEventListener('mousemove',mm);addEventListener('mouseup',mu)})}
 function openNote(){sheet('<div class="grab"></div><h3>Notlu taş</h3><label class="fl" for="f-note">Bu taş neyi hatırlatsın?</label><textarea class="in" id="f-note" maxlength="140" placeholder="Ör. Komşunun poşetlerini taşıdım"></textarea><button class="btn" id="f-go">Taşı at</button>',sh=>{const ta=sh.querySelector('#f-note');setTimeout(()=>ta.focus(),50);sh.querySelector('#f-go').onclick=()=>{const t=ta.value.trim();shut();addStone(t||undefined)}})}
 function openActs(){const c=cur();if(!c)return;
-  sheet(`<div class="grab"></div><h3>${esc(c.name)}</h3><div class="acts"><button class="btn ghost" id="m-un"${c.jar.stones.length?'':' disabled'}>Geri al</button><button class="btn ghost" id="m-ed">Düzenle</button><button class="btn" id="m-cl"${c.jar.stones.length?'':' disabled'}>Kapat</button></div><button class="lnk" id="m-snd">Ses: ${state.sound?'açık':'kapalı'}</button>`,sh=>{
-    sh.querySelector('#m-snd').onclick=e=>{au();state.sound=!state.sound;e.currentTarget.textContent='Ses: '+(state.sound?'açık':'kapalı');save()};
+  sheet(`<div class="grab"></div><h3>${esc(c.name)}</h3><div class="acts"><button class="btn ghost" id="m-un"${c.jar.stones.length?'':' disabled'}><svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><br>Geri al</button><button class="btn ghost" id="m-ed"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><br>Düzenle</button><button class="btn" id="m-cl"${c.jar.stones.length?'':' disabled'}><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg><br>Rafa kaldır</button></div><button class="lnk" id="m-snd"><span class="swap"><svg class="ico${state.sound?' on':''}" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg><svg class="ico${state.sound?'':' on'}" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="m16 10 4 4M20 10l-4 4"/></svg></span> <span id="m-sndt">${state.sound?'Ses açık':'Ses kapalı'}</span></button>`,sh=>{
+    sh.querySelector('#m-snd').onclick=e=>{au();state.sound=!state.sound;const ic=e.currentTarget.querySelectorAll('.swap .ico');ic[0].classList.toggle('on',state.sound);ic[1].classList.toggle('on',!state.sound);sh.querySelector('#m-sndt').textContent=state.sound?'Ses açık':'Ses kapalı';save()};
     sh.querySelector('#m-un').onclick=()=>{shut();undo()};
     sh.querySelector('#m-ed').onclick=()=>openForm(true);
-    sh.querySelector('#m-cl').onclick=()=>{shut();seal('Elle kapatıldı')}})}
+    sh.querySelector('#m-cl').onclick=()=>{shut();seal('Rafa kaldırıldı')}})}
 function openJar(id){const j=state.shelf.find(x=>x.id===id);if(!j)return;const notes=j.stones.filter(s=>s.n);
   sheet(`<div class="grab"></div><div class="prev">${jarSVG(j,j.stones,.95,true)}</div>
-  <h3 style="margin:10px 0 2px">${esc(j.name)}</h3><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${j.stones.length} taş</b> · ${fmt(j.start)} – ${fmtD(j.end)}</p>
+  <p class="eyebrow" style="color:${esc(j.lid||'#4a5d7a')}">${esc(j.why)}</p><h3 style="margin:0 0 2px">${esc(j.name)}</h3><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${j.stones.length} taş</b><br>${fmt(j.start)}, ${fmtD(j.end)} tarihine kadar</p>
   ${notes.length?`<ul class="list">${notes.map(s=>`<li><span class="dot" style="background:${col(j.color,s)};--dl:${esc(j.lid||'#4a5d7a')}"></span><span>${esc(s.n)}</span><time>${fmt(s.t)}</time></li>`).join('')}</ul>`:''}
-  <details class="more"><summary>Ayrıntılar</summary><table class="spec"><tr><th>Kapanış</th><td class="n">${esc(j.why)}</td></tr><tr><th>Sınır</th><td class="n">${j.lim||SIZES[j.size].cap} taş</td></tr><tr><th>Kavanoz</th><td class="n">${SIZES[j.size].l}</td></tr><tr><th>Notlu taş</th><td class="n">${notes.length}</td></tr></table>
+  <details class="more"><summary>Ayrıntılar</summary><table class="spec"><tr><th>Sınır</th><td class="n">${j.lim||SIZES[j.size].cap} taş</td></tr><tr><th>Kavanoz</th><td class="n">${SIZES[j.size].l}</td></tr><tr><th>Notlu taş</th><td class="n">${notes.length}</td></tr></table>
   <button class="btn ghost" id="delJ">Raftan kaldır</button></details>`,sh=>{sh.querySelector('#delJ').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){state.shelf=state.shelf.filter(x=>x!==j);save();shut();renderShelf();toast('Kavanoz raftan kaldırıldı')}else{b.dataset.ok=1;b.textContent='Emin misin? Kalıcı olarak silinir';b.className='btn warn'}}})}
 function openForm(edit){const c=edit?cur():{name:'',size:'N',color:'#c98b6b',lid:'#4a5d7a',shape:'cakil',rule:{type:'count',n:20},jar:{stones:[]}},onShelf=edit&&state.shelf.some(j=>j.name===c.name),locked=edit&&(c.jar.stones.length>0||onShelf),r=c.rule;
   sheet(`<div class="grab"></div><h3>${edit?'Kavanozu düzenle':'Yeni kavanoz'}</h3><form id="fm" novalidate>
@@ -453,7 +468,7 @@ function openForm(edit){const c=edit?cur():{name:'',size:'N',color:'#c98b6b',lid
   <div class="sub" id="s-free"><span style="color:var(--mute)">Kavanoz dolana kadar açık kalır.</span></div>
   <span class="fl">Taş rengi</span><div class="sw8">${COLORS.map(([n,h])=>`<label title="${n}"><input type="radio" name="cl" value="${h}" ${h===c.color?'checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('')}</div>
   <span class="fl">Kapak rengi</span><div class="sw8">${LIDS.map(([n,h])=>`<label title="${n}"><input type="radio" name="lc" value="${h}" ${h===(c.lid||'#4a5d7a')?'checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('')}</div>
-  <button class="btn" type="submit">${edit?'Kaydet':'Kavanozu tezgâha koy'}</button></form>${edit?'<button class="btn ghost" id="m-del">Sayacı sil</button>':''}<button class="lnk" id="m-info">Kurallar</button>`,sh=>{
+  <button class="btn" type="submit">${edit?'Kaydet':'Kavanozu ekle'}</button></form>${edit?'<button class="btn ghost" id="m-del">Sayacı sil</button>':''}<button class="lnk" id="m-info">Kurallar</button>`,sh=>{
     sh.querySelector('#m-info').onclick=()=>sheet('<div class="grab"></div>'+$('spec').innerHTML);
     if(edit)sh.querySelector('#m-del').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){state.counters.splice(state.sel,1);state.sel=0;save();shut();closeBench();renderAll();toast('Sayaç silindi, rafı duruyor')}else{b.dataset.ok=1;b.textContent='Emin misin? İçindeki taşlar silinir';b.className='btn warn'}};
     const fm=sh.querySelector('#fm'),q=s=>sh.querySelector(s),v=n=>(fm.querySelector(`input[name=${n}]:checked`)||{}).value;
@@ -466,7 +481,7 @@ function openForm(edit){const c=edit?cur():{name:'',size:'N',color:'#c98b6b',lid
       const sj=state.shelf.find(j=>j.name===name),z=locked?c.size:sj?sj.size:(v('sz')||c.size),cap=SIZES[z].cap,t=v('rt'),rule=t==='count'?{type:'count',n:clamp(parseInt(q('#f-n').value)||cap,1,cap)}:t==='time'?{type:'time',per:q('#f-per').value,days:clamp(parseInt(q('#f-days').value)||7,1,365)}:{type:'free'};
       if(edit)Object.assign(c,{name,size:z,color:v('cl'),lid:v('lc'),rule});
       else{state.counters.push({id:'c'+Date.now(),name,size:z,color:v('cl'),lid:v('lc'),rule,jar:{start:Date.now(),stones:[]}});state.sel=state.counters.length-1}
-      save();shut();if(edit){if(!bench.hidden)loadLive();renderAll()}else{renderAll();tab('bench',true);setTimeout(()=>openBench(state.sel),60)}toast(edit?'Kaydedildi':`“${name}” tezgâhta`);
+      save();shut();if(edit){if(!bench.hidden)loadLive();renderAll()}else{renderAll();tab('bench',true);setTimeout(()=>openBench(state.sel),60)}toast(edit?'Kaydedildi':`“${name}” eklendi`);
       if(edit&&c.jar.stones.length>=limit(c))setTimeout(()=>seal('Doldu'),600)}})}
 
 /* ---------- sample data ---------- */
@@ -524,7 +539,7 @@ function start(d){state=d&&Array.isArray(d.counters)?d:null;
 }
 start({});
 setTimeout(()=>{const sp=$('splash');sp.classList.add('hide');setTimeout(()=>sp.remove(),450)},900);
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(reg=>{const go=w=>w&&w.postMessage('skip');if(reg.waiting&&navigator.serviceWorker.controller)go(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)go(w)})})}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(reg=>{const go=w=>w&&toast('Yeni sürüm hazır','',0,{label:'Yenile',fn:()=>w.postMessage('skip')});if(reg.waiting&&navigator.serviceWorker.controller)go(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)go(w)})})}).catch(()=>{});
   let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
 }
 </script>
