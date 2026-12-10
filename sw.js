@@ -1,6 +1,6 @@
 // JarTrack service worker: uygulama dosyalarını önbellekte tutar, internetsiz açılışı sağlar.
 // Yeni sürüm yayınlarken CACHE adını değiştir: telefon yeni sürümü kendiliğinden yükler.
-const CACHE = "jartrack-v6";
+const CACHE = "jartrack-v7";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
