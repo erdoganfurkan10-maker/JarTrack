@@ -25,7 +25,8 @@
 --wood:#b98b5e;--wood2:#8f6a44;--wall:oklch(84.1% .022 83);--glass:rgba(255,255,255,.22);--hl:rgba(255,255,255,.82);--edge:rgba(40,56,46,.42);--gfill:rgba(198,219,218,.7);--gband:rgba(104,146,146,.3);--ol:#2a2622;--lid:#4a5d7a;--shadow:rgba(42,38,34,.16);--paper:#f1ece0;min-width:0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh}
+body{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh}
+@media (display-mode:standalone){body{height:100lvh}}
 body{background:var(--bg);color:var(--ink);font:300 1rem/1.45 var(--e-font);letter-spacing:-.015em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden;display:flex;justify-content:center;gap:40px}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation}
 input,select,textarea{font-size:16px}
